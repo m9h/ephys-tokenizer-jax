@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ephys-tokenizer-jax"
+version = "0.1.0"
+description = "JAX/Equinox port of EphysTokenizer for sample-level MEG/EEG tokenization"
+requires-python = ">=3.10"
+dependencies = [
+    "jax >= 0.4.20",
+    "jaxlib >= 0.4.20",
+    "equinox >= 0.11.0",
+    "optax >= 0.1.9",
+    "jaxtyping >= 0.2.20",
+]
+
+[project.optional-dependencies]
+neurojax = ["neurojax >= 0.1.0"]
+mne = ["mne >= 1.6.0"]
+cli = ["click >= 8.1.0", "mne >= 1.6.0"]
+all = ["ephys-tokenizer-jax[neurojax,cli]"]
+test = ["pytest >= 7.0", "signax >= 0.1.0"]
+
+[project.scripts]
+ephys-tokenize = "ephys_tokenizer.cli:main"
