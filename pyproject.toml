@@ -22,5 +22,8 @@ cli = ["click >= 8.1.0", "mne >= 1.6.0"]
 all = ["ephys-tokenizer-jax[neurojax,cli]"]
 test = ["pytest >= 7.0", "signax >= 0.1.0"]
 
+[tool.hatch.build.targets.wheel]
+packages = ["src/ephys_tokenizer"]
+
 [project.scripts]
 ephys-tokenize = "ephys_tokenizer.cli:main"
